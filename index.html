@@ -871,6 +871,20 @@ function figFunnel(fill){
   return s+'</svg>';
 }
 
+/* ---------- Bài 23 lớp 6: tổ chức cơ thể đa bào ---------- */
+/* bậc thang 5 cấp tổ chức từ nhỏ đến lớn; hl = chỉ số (hoặc mảng chỉ số) cấp tô sáng; ex = ví dụ ghi bên phải mỗi cấp */
+function figLevels(hl,ex){
+  const L=['Tế bào','Mô','Cơ quan','Hệ cơ quan','Cơ thể'], on=[].concat(hl??[]), bh=32, gap=18;
+  ex=ex||['tế bào cơ','mô cơ','dạ dày','hệ tiêu hóa','cơ thể người'];
+  let s=`<svg class="fig" viewBox="0 0 400 ${L.length*(bh+gap)-gap+12}" role="img" aria-label="Các cấp tổ chức của cơ thể đa bào từ nhỏ đến lớn: tế bào, mô, cơ quan, hệ cơ quan, cơ thể">`;
+  L.forEach((t,i)=>{ const y=6+i*(bh+gap), w=100+i*34, h=on.includes(i);
+    s+=`<rect class="s-box" x="20" y="${y}" width="${w}" height="${bh}" rx="9"${h?' style="stroke:var(--accent);stroke-width:2.5"':''}/><text class="s-txt" x="${20+w/2}" y="${y+21}" text-anchor="middle"${h?' style="fill:var(--accent);font-weight:800"':''}>${t}</text>`;
+    if(ex[i]) s+=`<text class="c-note" x="${30+w}" y="${y+21}">${ex[i]}</text>`;
+    if(i<L.length-1) s+=arrow(60,y+bh+1,60,y+bh+gap-1); });
+  return s+'</svg>';
+}
+const figPlant=hl=>figTable({alt:'Thực vật có hai hệ cơ quan: hệ rễ gồm rễ cây, hệ chồi gồm thân, lá, hoa, quả', title:'Hai hệ cơ quan của thực vật', head:['Hệ cơ quan','Gồm các cơ quan'], cols:[14,270], rows:[['Hệ rễ','rễ cây'],['Hệ chồi','thân (cành), lá, hoa, quả']], hl});
+
 /* bảng Đúng/Sai để trống cho đề kiểm tra */
 const exTF=list=>'<table class="ex-table ex-tf"><tr><th>Phát biểu</th><th>Đúng</th><th>Sai</th></tr>'+list.map((t,k)=>`<tr><td><b>${'abcd'[k]}.</b> ${t}</td><td></td><td></td></tr>`).join('')+'</table>';
 /* ---------- question bank ---------- */

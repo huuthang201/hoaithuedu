@@ -1,0 +1,202 @@
+{
+  "grade": "6",
+  "lesson": "Bài 23",
+  "title": "Tổ chức cơ thể đa bào",
+  "sub": "Khoa học tự nhiên 6, Kết nối tri thức",
+  "note": "",
+  "kind": "Trắc nghiệm + Đúng/Sai",
+  "accent": "#2F7D1F",
+  "accentBg": "#E3F4DC",
+  "accentDark": "#7FD866",
+  "accentBgDark": "#1B3216",
+  "questions": [
+    {
+      "lv": "easy",
+      "q": "Cấp độ thấp nhất hoạt động độc lập trong cơ thể đa bào là",
+      "o": [
+        "Hệ cơ quan",
+        "Cơ quan",
+        "Mô",
+        "Tế bào"
+      ],
+      "a": 3,
+      "e": "<span class=\"k\">Tế bào</span> là đơn vị cấu trúc nhỏ nhất có khả năng độc lập thực hiện chức năng trong một cơ thể đa bào. Mô, cơ quan, hệ cơ quan đều là các cấp lớn hơn, được tạo nên từ tế bào.",
+      "ef": "figLevels(0)"
+    },
+    {
+      "lv": "easy",
+      "q": "Tập hợp các mô thực hiện cùng một chức năng là?",
+      "o": [
+        "Tế bào",
+        "Mô",
+        "Cơ quan",
+        "Hệ cơ quan"
+      ],
+      "a": 2,
+      "e": "<span class=\"k\">Cơ quan</span> là cấu trúc được cấu tạo nên bởi nhiều mô cùng thực hiện một chức năng trong cơ thể. Ví dụ: da được cấu tạo từ nhiều mô biểu bì.",
+      "ef": "figLevels(2)"
+    },
+    {
+      "lv": "easy",
+      "q": "Hệ cơ quan ở thực vật bao gồm?",
+      "o": [
+        "Hệ rễ và hệ thân",
+        "Hệ thân và hệ lá",
+        "Hệ chồi và hệ rễ",
+        "Hệ cơ và hệ thân"
+      ],
+      "a": 2,
+      "e": "Hệ cơ quan ở thực vật gồm:<br>- <span class=\"k\">Hệ rễ</span>: bao gồm rễ cây.<br>- <span class=\"k\">Hệ chồi</span>: bao gồm thân, lá, hoa, quả.",
+      "ef": "figPlant()"
+    },
+    {
+      "lv": "mid",
+      "q": "Hệ tuần hoàn được cấu tạo bởi các cơ quan nào sau đây?",
+      "o": [
+        "Tim và máu",
+        "Tim và hệ mạch",
+        "Hệ mạch và máu",
+        "Tim, máu và hệ mạch"
+      ],
+      "a": 1,
+      "e": "Hệ tuần hoàn được cấu tạo bởi <span class=\"k\">tim và hệ mạch</span>.<br>Máu là một chất dịch, gồm huyết tương và các tế bào máu. Máu là một loại <span class=\"k\">mô</span> (mô liên kết), không phải là cơ quan, nên các đáp án có \"máu\" đều sai.",
+      "ef": "figTable({alt:'Tim và hệ mạch là cơ quan, máu là mô', title:'Tim, hệ mạch, máu là gì?', head:['Thành phần','Là'], cols:[14,290], rows:[['Tim','cơ quan'],['Hệ mạch (mạch máu)','cơ quan'],['Máu','mô, không phải cơ quan']]})"
+    },
+    {
+      "lv": "easy",
+      "q": "Cơ quan nào sau đây thuộc hệ thần kinh ở người?",
+      "o": [
+        "Tim",
+        "Phổi",
+        "Não",
+        "Dạ dày"
+      ],
+      "a": 2,
+      "e": "<span class=\"k\">Não</span> là cơ quan thuộc hệ thần kinh.<br>- Tim là cơ quan thuộc hệ tuần hoàn.<br>- Phổi là cơ quan thuộc hệ hô hấp.<br>- Dạ dày là cơ quan thuộc hệ tiêu hóa.",
+      "ef": "figTable({alt:'Mỗi cơ quan thuộc hệ cơ quan nào', title:'Cơ quan nào thuộc hệ cơ quan nào?', head:['Cơ quan','Thuộc'], cols:[14,280], rows:[['Tim','hệ tuần hoàn'],['Phổi','hệ hô hấp'],['Não','hệ thần kinh'],['Dạ dày','hệ tiêu hóa']], hl:2})"
+    },
+    {
+      "lv": "easy",
+      "q": "Trình tự sắp xếp các cấp tổ chức của cơ thể đa bào theo thứ tự từ nhỏ đến lớn là?",
+      "o": [
+        "Tế bào → cơ quan → hệ cơ quan → cơ thể → mô",
+        "Mô → tế bào → hệ cơ quan → cơ quan → cơ thể",
+        "Tế bào → mô → cơ quan → hệ cơ quan → cơ thể",
+        "Cơ thể → hệ cơ quan → cơ quan → tế bào → mô"
+      ],
+      "a": 2,
+      "e": "Các cấp tổ chức của cơ thể đa bào theo thứ tự từ nhỏ đến lớn bắt đầu từ cấp nhỏ nhất là tế bào và kết thúc ở cấp lớn nhất là cơ thể: <span class=\"k\">tế bào → mô → cơ quan → hệ cơ quan → cơ thể</span>.",
+      "ef": "figLevels()"
+    },
+    {
+      "lv": "mid",
+      "q": "Nhận định nào sau đây là đúng?",
+      "o": [
+        "Tất cả các sinh vật đều là cơ thể đa bào",
+        "Mô là cấp độ nhỏ hơn để xây dựng lên cấp độ lớn hơn là hệ cơ quan",
+        "Cơ thể người chỉ có một hệ cơ quan duy nhất duy trì toàn bộ hoạt động sống của cơ thể.",
+        "Thực vật có hai hệ cơ quan là hệ chồi và hệ rễ"
+      ],
+      "a": 3,
+      "e": "Thực vật có <span class=\"k\">hai hệ cơ quan</span>: hệ rễ (gồm rễ cây) và hệ chồi (gồm thân, lá, hoa, quả).<br>Các nhận định còn lại sai vì:<br>- Có cả sinh vật đơn bào, cơ thể chỉ gồm một tế bào.<br>- Mô xây dựng lên <span class=\"k\">cơ quan</span>; cơ quan mới xây dựng lên hệ cơ quan.<br>- Cơ thể người có nhiều hệ cơ quan: tuần hoàn, hô hấp, tiêu hóa, thần kinh...",
+      "ef": "figPlant()"
+    },
+    {
+      "lv": "easy",
+      "q": "Con cá vàng là cấp độ tổ chức nào của cơ thể đa bào?",
+      "o": [
+        "Tế bào",
+        "Cơ thể",
+        "Cơ quan",
+        "Mô"
+      ],
+      "a": 1,
+      "e": "Con cá vàng là một <span class=\"k\">cơ thể</span>, cấp độ tổ chức cao nhất của cơ thể đa bào.",
+      "ef": "figLevels(4,['tế bào cơ','mô cơ','mang, tim, vây...','hệ hô hấp, hệ tuần hoàn...','con cá vàng'])"
+    },
+    {
+      "lv": "mid",
+      "q": "Dạ dày được cấu tạo từ các cấp độ tổ chức nhỏ hơn nào?",
+      "o": [
+        "Mô và hệ cơ quan",
+        "Tế bào và cơ quan",
+        "Tế bào và mô",
+        "Cơ quan và hệ cơ quan"
+      ],
+      "a": 2,
+      "e": "Dạ dày là một <span class=\"k\">cơ quan</span> trong cơ thể. Các cấp độ nhỏ hơn cơ quan là <span class=\"k\">tế bào và mô</span>: nhiều tế bào tạo thành mô, nhiều mô tạo thành dạ dày. Hệ cơ quan là cấp lớn hơn cơ quan nên không phải thành phần cấu tạo nên dạ dày.",
+      "ef": "figLevels([0,1])"
+    },
+    {
+      "lv": "easy",
+      "q": "Hệ chồi ở thực vật bao gồm các cơ quan nào?",
+      "o": [
+        "Rễ, thân, lá",
+        "Cành, lá, hoa, quả",
+        "Hoa, quả, hạt",
+        "Rễ, cành, lá, hoa"
+      ],
+      "a": 1,
+      "e": "Hệ chồi ở thực vật bao gồm <span class=\"k\">cành, lá, hoa, quả</span>. Rễ thuộc hệ rễ, không thuộc hệ chồi, nên các đáp án có \"rễ\" đều sai.",
+      "ef": "figPlant(1)"
+    },
+    {
+      "type": "tf",
+      "lv": "mid",
+      "q": "Cho các phát biểu sau, phát biểu nào đúng, phát biểu nào sai?",
+      "items": [
+        {
+          "t": "Ở cơ thể đa bào, nhóm các tế bào cùng thực hiện một chức năng liên kết với nhau tạo thành cơ quan.",
+          "ans": false,
+          "e": "Sai. Ở cơ thể đa bào, nhóm các tế bào cùng thực hiện một chức năng liên kết với nhau tạo thành <b>mô</b>."
+        },
+        {
+          "t": "Một số cơ quan trong cơ thể người như: não, tim, dạ dày, ruột, gan và thận.",
+          "ans": true,
+          "e": "Đúng."
+        },
+        {
+          "t": "Nhiều cơ quan cùng phối hợp hoạt động để thực hiện một hoạt động sống nào đó của cơ thể gọi là hệ cơ quan.",
+          "ans": true,
+          "e": "Đúng."
+        },
+        {
+          "t": "Thực vật có các hệ cơ quan chính là: rễ, thân, lá, hoa.",
+          "ans": false,
+          "e": "Sai. Thực vật có hai hệ cơ quan chính là <b>hệ rễ</b> và <b>hệ chồi</b>. Rễ, thân, lá, hoa là các cơ quan."
+        }
+      ],
+      "e": "Ghi nhớ: nhiều tế bào cùng chức năng → <span class=\"k\">mô</span>; nhiều mô → <span class=\"k\">cơ quan</span>; nhiều cơ quan cùng phối hợp → <span class=\"k\">hệ cơ quan</span>.",
+      "ef": "figLevels()"
+    },
+    {
+      "type": "tf",
+      "lv": "mid",
+      "q": "Cho sơ đồ các cấp tổ chức cơ thể của con cá cóc Việt Nam:<figure class=\"qimg\" style=\"max-width:560px\"><img src=\"data/6/img/bai-23-ca-coc.png\" alt=\"Sơ đồ năm hình nối nhau bằng mũi tên, đánh số từ 1 đến 5: hình 1 là một tế bào, hình 2 là một mảng mô, hình 3 là quả tim, hình 4 là con cá cóc với hệ mạch bên trong, hình 5 là ảnh hai con cá cóc\"><figcaption>Các cấp tổ chức cơ thể của con cá cóc Việt Nam</figcaption></figure>Trong các phát biểu sau, phát biểu nào đúng, phát biểu nào sai?",
+      "items": [
+        {
+          "t": "Con cá cóc là vật sống.",
+          "ans": true,
+          "e": "Đúng."
+        },
+        {
+          "t": "Con cá cóc là cơ thể đơn bào.",
+          "ans": false,
+          "e": "Sai. Con cá cóc là cơ thể <b>đa bào</b>."
+        },
+        {
+          "t": "Các cấp tổ chức cơ thể của con cá cóc theo thứ tự từ 1 đến 5 là: nhân tế bào → tế bào → mô → cơ quan → cơ thể.",
+          "ans": false,
+          "e": "Sai. Các cấp tổ chức cơ thể của con cá cóc theo thứ tự từ 1 đến 5 là: <b>tế bào → mô → cơ quan → hệ cơ quan → cơ thể</b>."
+        },
+        {
+          "t": "Nếu một cơ quan trong cơ thể con cá cóc bị tổn thương thì cả cơ thể đều bị ảnh hưởng.",
+          "ans": true,
+          "e": "Đúng."
+        }
+      ],
+      "e": "Con cá cóc là sinh vật <span class=\"k\">đa bào</span>, cơ thể gồm đủ 5 cấp tổ chức. Nhân tế bào chỉ là một thành phần của tế bào, không phải một cấp tổ chức. Các cơ quan, hệ cơ quan phối hợp chặt chẽ với nhau nên một cơ quan bị tổn thương thì cả cơ thể bị ảnh hưởng.",
+      "ef": "figLevels([],['hình 1','hình 2','hình 3: tim','hình 4','hình 5: con cá cóc'])"
+    }
+  ]
+}
