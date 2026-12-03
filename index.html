@@ -203,6 +203,10 @@ h1{font-size:clamp(1.6rem,1.2rem + 2vw,2.4rem);font-weight:800;margin:36px 0 8px
 .pass-err{color:var(--bad)!important;font-weight:600;min-height:1.2em}
 .pass-dlg.shake form{animation:shake .45s}
 .pass-act{display:flex;gap:10px;justify-content:flex-end}
+.leave-dlg{width:min(400px,calc(100vw - 32px))}
+.leave-dlg .pass-act{flex-wrap:wrap}
+.btn.danger{color:var(--bad)}
+.btn.danger:hover{border-color:var(--bad);color:var(--bad)}
 .lock{margin-right:4px}
 .btn.primary{background:var(--accent);color:#fff}
 .btn.primary:hover{filter:brightness(1.08)}
@@ -507,6 +511,13 @@ section:not([hidden]){animation:fade .35s var(--ease)}
       <input class="pass-in" id="passIn" type="password" autocomplete="off" aria-label="Mật khẩu">
       <p class="pass-err" id="passErr" aria-live="polite"></p>
       <div class="pass-act"><button class="btn ghost" type="button" id="passCancel">Huỷ</button><button class="btn primary" type="submit">Mở đề</button></div>
+    </form>
+  </dialog>
+  <dialog class="pass-dlg leave-dlg" id="leaveDlg" aria-labelledby="leaveTitle">
+    <form method="dialog">
+      <h3 id="leaveTitle">Thoát bài đang làm?</h3>
+      <p id="leaveMsg"></p>
+      <div class="pass-act"><button class="btn ghost danger" type="submit" value="leave">Thoát bài</button><button class="btn primary" type="submit" value="stay" id="leaveStay">Ở lại làm tiếp</button></div>
     </form>
   </dialog>
 </div>
@@ -928,8 +939,40 @@ function show(sec){
   $('#btnHome').hidden=(sec===home);
   $('#counter').hidden=(sec!==quiz);
   $('#progress').hidden=(sec!==quiz);
+  if(sec===quiz||sec===exam) armBack();
   window.scrollTo({top:0});
 }
+
+/* ---------- hỏi xác nhận khi thoát giữa bài ---------- */
+const inProgress=()=>!quiz.hidden||!exam.hidden;
+/* đang làm bài thì hiện hộp thoại hỏi trước khi chạy go(); đồng hồ tạm dừng trong lúc hỏi */
+function askLeave(go){
+  if(!inProgress()){ go(); return; }
+  const dlg=$('#leaveDlg');
+  if(dlg.open) return;
+  const inExam=!exam.hidden, wasOn=inExam?E.on:(T.on&&!S.revealed);
+  if(wasOn) inExam?exToggle():togglePause();
+  $('#leaveMsg').textContent=inExam
+    ?'Em đang làm bài kiểm tra. Thoát bây giờ thì thời gian và phần đã làm sẽ không được giữ lại.'
+    :`Em đang làm đến câu ${S.i+1}/${N()}. Thoát bây giờ thì kết quả bài này sẽ không được giữ lại.`;
+  dlg.returnValue='';
+  dlg.onclose=()=>{
+    if(dlg.returnValue==='leave'){ go(); return; }
+    if(wasOn) inExam?exToggle():togglePause();
+  };
+  dlg.showModal(); $('#leaveStay').focus();
+}
+/* nút Back của trình duyệt: thêm một mục lịch sử khi vào bài, bấm Back thì hỏi thay vì rời trang */
+let backArmed=false;
+function armBack(){ if(!backArmed){ history.pushState({khtn:1},''); backArmed=true; } }
+addEventListener('popstate',()=>{
+  backArmed=false;
+  if(inProgress()){ armBack(); askLeave(renderHome); }
+  else if(!result.hidden) renderHome();
+  else history.back();
+});
+/* đóng tab, tải lại, sang trang khác: trình duyệt chỉ cho hiện hộp thoại mặc định của nó */
+addEventListener('beforeunload',e=>{ if(inProgress()){ e.preventDefault(); e.returnValue=''; } });
 
 function setVars(s){ return `--a-light:${s.accent};--a-bg-light:${s.accentBg};--a-dark:${s.accentDark};--a-bg-dark:${s.accentBgDark}`; }
 
@@ -1463,7 +1506,7 @@ $('#exp').addEventListener('click',e=>{ const b=e.target.closest('.sg'); if(b&&!
 $('#btnReveal').addEventListener('click',()=>reveal(null,false));
 $('#opts').addEventListener('click',e=>{ if(e.target.closest('#btnShowAns')) reveal(null,false); if(e.target.closest('#stepNext')) stepGo(1); if(e.target.closest('#stepPrev')) stepGo(-1); if(e.target.closest('#stepAll')) stepGo('all'); });
 $('#btnNext').addEventListener('click',next);
-$('#btnHome').addEventListener('click',renderHome);
+$('#btnHome').addEventListener('click',()=>askLeave(renderHome));
 $('#btnAgain').addEventListener('click',()=>startSet(SETS.indexOf(S.set), S.mode&&S.mode.id));
 $('#btnOther').addEventListener('click',renderHome);
 $('#btnSound').addEventListener('click',toggleSound);
@@ -1480,6 +1523,7 @@ $('#exAll').addEventListener('click',()=>{
 
 document.addEventListener('keydown',e=>{
   if(e.altKey||e.ctrlKey||e.metaKey) return;
+  if(document.querySelector('dialog[open]')) return;
   const k=e.key.toLowerCase();
   if(e.target.matches('textarea,input')){ if(k==='escape') e.target.blur(); return; }
   if(k==='m' && !e.target.closest('button')){ toggleSound(); return; }
@@ -1493,7 +1537,7 @@ document.addEventListener('keydown',e=>{
     if(mcq && 'abcd'.includes(k)&&k!==''&&'abcd'.indexOf(k)<q.o.length){ reveal('abcd'.indexOf(k),false); return; }
     if(q.type==='multi' && k!==''){ const j='12345'.includes(k)?+k-1:'abcde'.indexOf(k); if(j>=0&&j<q.o.length){ multiToggle(j); return; } }
     if(k==='p'){ togglePause(); return; }
-    if(k==='escape'){ renderHome(); return; }
+    if(k==='escape'){ e.preventDefault(); askLeave(renderHome); return; }
     if(k==='enter'||k===' '){
       if(e.target.closest('button')) return;
       e.preventDefault();
@@ -1503,7 +1547,7 @@ document.addEventListener('keydown',e=>{
   }
   if(!exam.hidden){
     if(k==='p'){ exToggle(); return; }
-    if(k==='escape') renderHome();
+    if(k==='escape'){ e.preventDefault(); askLeave(renderHome); }
     return;
   }
   if(!result.hidden && k==='escape') renderHome();
